@@ -463,6 +463,16 @@ namespace Cocos2D
 #if (WINDOWS && !WINRT) || WINDOWSGL || MACOS || LINUX || ENABLE_MOUSE
         private void ProcessMouse()
         {
+            // On Windows, prioritize TouchPanel (WM_POINTER) over mouse emulation.
+            // Mouse synthesis for touch delays WM_LBUTTONDOWN ~300ms for static taps,
+            // causing tap-without-movement to never fire TouchesBegan/TouchesEnded.
+            // TouchPanel uses WM_POINTER events which fire immediately on touch down.
+            var touchState = TouchPanel.GetState();
+            if (touchState.Count > 0)
+            {
+                ProcessTouch(touchState);
+                return;
+            }
             ProcessMouse(Mouse.GetState());
         }
 
