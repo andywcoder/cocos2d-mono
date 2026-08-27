@@ -33,6 +33,7 @@
     <PackageIcon>logo-small.png</PackageIcon>
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
     <Title>Cocos2D-Mono.Windows</Title>
+	<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
