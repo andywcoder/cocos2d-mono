@@ -167,11 +167,39 @@ namespace Cocos2D
                     }
 
                     // create frame
+                    // TexturePacker (format 3) has two conventions for spriteOffset/spriteSourceSize:
+                    //
+                    // Standard Zwoptex: spriteSourceSize = original canvas size,
+                    //   spriteOffset = trimmedCenter - canvasCenter  (Y-up, used by SetTextureRect as-is)
+                    //
+                    // TexturePacker compact: spriteSourceSize == spriteSize (trimmed, not original canvas),
+                    //   spriteOffset = {leftEdge, -topEdge} within the original canvas (Y-down screen coords)
+                    //
+                    // In the compact case the actual canvas size is:
+                    //   canvasW = spriteOffset.X + spriteSize.Width
+                    //   canvasH = spriteSize.Height - spriteOffset.Y
+                    // and the SetTextureRect center-relative offset must be halved so that
+                    // offsetPosition evaluates to {spriteOffset.X, 0}, keeping the sprite
+                    // bottom-aligned across all animation frames (no jump).
+                    CCPoint frameOffset;
+                    CCSize frameSourceSize;
+                    if (spriteSourceSize == spriteSize)
+                    {
+                        frameSourceSize = new CCSize(
+                            spriteOffset.X + spriteSize.Width,
+                            spriteSize.Height - spriteOffset.Y);
+                        frameOffset = new CCPoint(spriteOffset.X / 2f, spriteOffset.Y / 2f);
+                    }
+                    else
+                    {
+                        frameOffset = spriteOffset;
+                        frameSourceSize = spriteSourceSize;
+                    }
                     spriteFrame = new CCSpriteFrame(pobTexture,
                                                 new CCRect(textureRect.Origin.X, textureRect.Origin.Y, spriteSize.Width, spriteSize.Height),
                                                 textureRotated,
-                                                spriteOffset,
-                                                spriteSourceSize);
+                                                frameOffset,
+                                                frameSourceSize);
                 }
 
                 // add sprite frame
