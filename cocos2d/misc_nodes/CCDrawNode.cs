@@ -379,8 +379,8 @@ namespace Cocos2D
             m_pVertices.Add(new VertexPositionColor(v0, cl));
 
             m_pVertices.Add(new VertexPositionColor(v1, cl));
-            m_pVertices.Add(new VertexPositionColor(v2, cl));
             m_pVertices.Add(new VertexPositionColor(v3, cl));
+            m_pVertices.Add(new VertexPositionColor(v2, cl));
 
             if (lineCap == CCLineCap.Round)
             {
