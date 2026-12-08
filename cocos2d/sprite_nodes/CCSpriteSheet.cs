@@ -445,12 +445,27 @@ public class CCSpriteSheet
 					}
 
 					// create frame
+                // TexturePacker compact format: spriteSourceSize == spriteSize (trimmed, not the original canvas),
+                // spriteOffset = {leftEdge, -topEdge} within the original canvas (Y-down). Rebuild the real canvas
+                // size and halve the offset so the sprite stays bottom-aligned across animation frames.
+                CCPoint frameOffset;
+                CCSize frameSourceSize;
+                if (spriteSourceSize == spriteSize)
+                {
+                    frameSourceSize = new CCSize(spriteOffset.X + spriteSize.Width, spriteSize.Height - spriteOffset.Y);
+                    frameOffset = new CCPoint(spriteOffset.X / 2f, spriteOffset.Y / 2f);
+                }
+                else
+                {
+                    frameOffset = spriteOffset;
+                    frameSourceSize = spriteSourceSize;
+                }
 					spriteFrame = new CCSpriteFrame(
 						texture,
 						new CCRect(textureRect.Origin.X, textureRect.Origin.Y, spriteSize.Width, spriteSize.Height),
 						textureRotated,
-						spriteOffset,
-						spriteSourceSize
+						frameOffset,
+						frameSourceSize
 						);
 				}
 

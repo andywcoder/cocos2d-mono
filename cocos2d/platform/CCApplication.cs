@@ -459,6 +459,15 @@ public abstract class CCApplication : DrawableGameComponent
 #if WINDOWS || WINDOWSGL || MACOS || LINUX || ENABLE_MOUSE
     private void ProcessMouse()
     {
+        // On Windows, prioritize TouchPanel (WM_POINTER) over mouse emulation.
+        // Mouse synthesis for touch delays WM_LBUTTONDOWN ~300ms for static taps,
+        // causing tap-without-movement to never fire TouchesBegan/TouchesEnded.
+        var touchState = TouchPanel.GetState();
+        if (touchState.Count > 0)
+        {
+            ProcessTouch(touchState);
+            return;
+        }
         ProcessMouse(Mouse.GetState());
     }
 

@@ -438,8 +438,8 @@ public class CCDrawNode : CCNode
         _vertices.Add(new VertexPositionColor(v0, cl));
 
         _vertices.Add(new VertexPositionColor(v1, cl));
-        _vertices.Add(new VertexPositionColor(v2, cl));
         _vertices.Add(new VertexPositionColor(v3, cl));
+        _vertices.Add(new VertexPositionColor(v2, cl));
 
         if (lineCap == CCLineCap.Round)
         {
